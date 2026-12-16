@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Fercita 🐞☕</title>
+
+<!-- Tipografías artesanales de Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Paleta Miraculous Ladybug elegante y cálida */
+    --rojo-ladybug: #e53935;
+    --rojo-profundo: #b71c1c;
+    --rojo-suave: #ffebee;
+    --marfil-calido: #fffdf9;
+    --crema-papel: #fcf7f0;
+    --negro-carbon: #231919;
+    --carbon-suave: #4a3838;
+    --rosa-pastel: #fce4ec;
+    --rosa-borde: #f48fb1;
+    --dorado-amuleto: #f9a825;
+    --dorado-claro: #fff8e1;
+    --cafe-calido: #6d4c41;
+    --sombra-suave: rgba(35, 25, 25, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #fdf2f4;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(255, 248, 225, 0.85) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(252, 228, 236, 0.9) 0%, transparent 50%),
+      radial-gradient(rgba(229, 57, 53, 0.16) 2px, transparent 2px),
+      radial-gradient(rgba(35, 25, 25, 0.12) 2px, transparent 2px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-position: 0 0, 0 0, 0 0, 18px 18px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    padding: 16px 12px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Destellos dorados ambientales de Amuleto Encantado */
+  .ambiente-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particula-dorada {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(249, 168, 37, 0.45) 45%, transparent 72%);
+    animation: flotarAmuleto var(--t) ease-in-out infinite alternate;
+  }
+
+  @keyframes flotarAmuleto {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0.35; }
+    100% { transform: translate(var(--mx), var(--my)) scale(1.2); opacity: 0.85; }
+  }
+
+  /* =========================================
+     1. PORTADA: SOBRE POSTAL DE PARÍS + SELLO LADYBUG
+     ========================================= */
+  .portada-sobre {
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 25, 25, 0.52);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 18px;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .portada-sobre.abierto {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .tarjeta-sobre {
+    background: linear-gradient(165deg, var(--marfil-calido) 0%, #fff6f7 100%);
+    border: 3px solid var(--negro-carbon);
+    border-radius: 26px;
+    width: 100%;
+    max-width: 365px;
+    padding: 36px 20px 26px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 20px 45px rgba(35, 25, 25, 0.35),
+      inset 0 0 0 5px rgba(229, 57, 53, 0.08);
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .portada-sobre.abierto .tarjeta-sobre {
+    transform: translateY(-28px) scale(1.04);
+  }
+
+  /* Borde superior tipo correo aéreo rojo y negro */
+  .borde-aereo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 11px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--rojo-ladybug) 0px,
+      var(--rojo-ladybug) 11px,
+      var(--marfil-calido) 11px,
+      var(--marfil-calido) 18px,
+      var(--negro-carbon) 18px,
+      var(--negro-carbon) 29px,
+      var(--marfil-calido) 29px,
+      var(--marfil-calido) 36px
+    );
+    border-bottom: 2px solid var(--negro-carbon);
+  }
+
+  /* Borde cosido interno */
+  .tarjeta-sobre::before {
+    content: '';
+    position: absolute;
+    inset: 17px 10px 10px;
+    border: 1.8px dashed rgba(35, 25, 25, 0.28);
+    border-radius: 18px;
+    pointer-events: none;
+  }
+
+  /* Estampilla postal de la Torre Eiffel ("PARÍS 🐞") */
+  .estampilla-paris {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    width: 58px;
+    height: 68px;
+    background: var(--marfil-calido);
+    border: 2px dashed var(--rojo-ladybug);
+    outline: 2px solid var(--marfil-calido);
+    box-shadow: 0 2px 6px rgba(35, 25, 25, 0.16);
+    border-radius: 4px;
+    padding: 4px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transform: rotate(6deg);
+    z-index: 3;
+  }
+
+  .estampilla-paris svg {
+    width: 28px;
+    height: 36px;
+  }
+
+  .estampilla-texto {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 10.5px;
+    font-weight: bold;
+    color: var(--negro-carbon);
+    letter-spacing: 0.4px;
+    line-height: 1;
+  }
+
+  /* Matasellos circular junto a la estampilla */
+  .matasellos {
+    position: absolute;
+    top: 34px;
+    right: 64px;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(35, 25, 25, 0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 8px;
+    color: rgba(35, 25, 25, 0.35);
+    transform: rotate(-14deg);
+    pointer-events: none;
+  }
+
+  /* Listón rojo horizontal detrás del sello de lacre */
+  .liston-rojo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 178px;
+    height: 18px;
+    background: linear-gradient(180deg, #ef5350 0%, var(--rojo-ladybug) 50%, var(--rojo-profundo) 100%);
+    border-top: 2px solid var(--negro-carbon);
+    border-bottom: 2px solid var(--negro-carbon);
+    box-shadow: 0 3px 6px rgba(35, 25, 25, 0.18);
+    z-index: 1;
+  }
+
+  .sobre-etiqueta {
+    display: inline-block;
+    background: var(--dorado-claro);
+    border: 2px solid var(--negro-carbon);
+    border-radius: 18px;
+    padding: 3px 14px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14.5px;
+    font-weight: bold;
+    color: var(--negro-carbon);
+    margin-bottom: 10px;
+    margin-right: 46px;
+    box-shadow: 0 2px 0 var(--negro-carbon);
+  }
+
+  .sobre-titulo {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--rojo-ladybug);
+    text-shadow: 1.4px 1.4px 0 var(--negro-carbon);
+    line-height: 1.06;
+    margin: 4px auto 6px;
+    max-width: 260px;
+  }
+
+  .sobre-sub {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15.5px;
+    color: var(--carbon-suave);
+    margin-bottom: 16px;
+  }
+
+  /* Sello de lacre circular rojo con los 5 puntitos negros de Ladybug */
+  .sello-lacre {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 14px;
+    border-radius: 52% 48% 53% 47% / 48% 52% 48% 52%;
+    background: radial-gradient(circle at 30% 25%, #ff8a80 0%, var(--rojo-ladybug) 38%, var(--rojo-profundo) 82%, #7f0000 100%);
+    border: 3px solid var(--negro-carbon);
+    box-shadow:
+      0 5px 0 var(--negro-carbon),
+      0 12px 22px rgba(183, 28, 28, 0.42),
+      inset 0 3px 7px rgba(255, 255, 255, 0.55),
+      inset 0 -5px 8px rgba(35, 25, 25, 0.45);
+    position: relative;
+    z-index: 4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: latidoSello 2.2s ease-in-out infinite;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  /* Aro dorado interno del sello */
+  .sello-lacre::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--dorado-amuleto);
+    box-shadow: inset 0 1px 2px rgba(35, 25, 25, 0.35), 0 1px 1px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Brillo especular realista */
+  .sello-lacre::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 18px;
+    width: 22px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.42);
+    border-radius: 50%;
+    transform: rotate(-28deg);
+    pointer-events: none;
+  }
+
+  .sello-lacre:active {
+    transform: translateY(4px) scale(0.95);
+    box-shadow: 0 1px 0 var(--negro-carbon), 0 4px 10px rgba(183, 28, 28, 0.35);
+  }
+
+  /* Los 5 puntitos negros clásicos de Ladybug en el sello */
+  .motitas-sello {
+    position: relative;
+    width: 48px;
+    height: 48px;
+  }
+
+  .motita-s {
+    position: absolute;
+    background: var(--negro-carbon);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .ms-centro { width: 12px; height: 12px; top: 18px; left: 18px; }
+  .ms-tl { width: 9px; height: 9px; top: 5px; left: 6px; }
+  .ms-tr { width: 9px; height: 9px; top: 5px; right: 6px; }
+  .ms-bl { width: 9px; height: 9px; bottom: 5px; left: 6px; }
+  .ms-br { width: 9px; height: 9px; bottom: 5px; right: 6px; }
+
+  @keyframes latidoSello {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.06) rotate(2deg); }
+  }
+
+  .sobre-hint {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    color: var(--negro-carbon);
+    font-weight: bold;
+  }
+
+  /* =========================================
+     2. CUADERNO SCRAPBOOK MIRACULOUS LADYBUG
+     ========================================= */
+  .libreta-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 405px;
+    z-index: 2;
+    margin-right: 18px;
+  }
+
+  /* Hojas apiladas discretas debajo del cuaderno */
+  .libreta-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 3px;
+    right: -5px;
+    bottom: -8px;
+    border-radius: 26px;
+    border: 2.5px solid var(--negro-carbon);
+    background: #f5dce0;
+    z-index: -2;
+  }
+
+  .libreta-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 1.5px;
+    right: -2.5px;
+    bottom: -4px;
+    border-radius: 26px;
+    border: 2px solid var(--negro-carbon);
+    background: var(--crema-papel);
+    z-index: -1;
+  }
+
+  /* Pestañas laterales numeradas (1, 2, 3, 4) con diseño de motitas */
+  .pestanas-laterales {
+    position: absolute;
+    right: -24px;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 3;
+  }
+
+  .pestana-tab {
+    width: 32px;
+    height: 38px;
+    border-radius: 0 12px 12px 0;
+    border: 2.5px solid var(--negro-carbon);
+    border-left: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2.5px 0 var(--negro-carbon);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding-left: 4px;
+  }
+
+  /* Diseño de motitas en cada pestaña */
+  .pestana-tab:nth-child(1) {
+    background-color: var(--rojo-ladybug);
+    background-image: radial-gradient(var(--negro-carbon) 2.2px, transparent 2.2px);
+    background-size: 10px 10px;
+    color: var(--marfil-calido);
+    text-shadow: 1px 1px 0 var(--negro-carbon);
+  }
+
+  .pestana-tab:nth-child(2) {
+    background-color: var(--rosa-pastel);
+    background-image: radial-gradient(rgba(229, 57, 53, 0.35) 2px, transparent 2px);
+    background-size: 10px 10px;
+    color: var(--negro-carbon);
+  }
+
+  .pestana-tab:nth-child(3) {
+    background-color: var(--dorado-claro);
+    background-image: radial-gradient(rgba(249, 168, 37, 0.45) 2px, transparent 2px);
+    background-size: 10px 10px;
+    color: var(--negro-carbon);
+  }
+
+  .pestana-tab:nth-child(4) {
+    background-color: #ffebee;
+    background-image: radial-gradient(rgba(35, 25, 25, 0.25) 2px, transparent 2px);
+    background-size: 10px 10px;
+    color: var(--negro-carbon);
+  }
+
+  .pestana-tab.activa {
+    transform: translateX(6px) scale(1.06);
+    z-index: 5;
+  }
+
+  /* Hoja principal del cuaderno */
+  .cuaderno {
+    background-color: var(--marfil-calido);
+    background-image:
+      /* Margen vertical rojo suave */
+      linear-gradient(90deg, transparent 31px, rgba(229, 57, 53, 0.26) 31px, rgba(229, 57, 53, 0.26) 33px, transparent 33px),
+      /* Renglones horizontales suaves */
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 26px,
+        rgba(35, 25, 25, 0.06) 27px
+      );
+    width: 100%;
+    min-height: 565px;
+    border-radius: 26px;
+    padding: 20px 18px 76px;
+    box-shadow:
+      0 18px 38px var(--sombra-suave),
+      inset 0 0 24px rgba(249, 168, 37, 0.06);
+    border: 3px solid var(--negro-carbon);
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  /* Borde cosido punteado interior */
+  .cuaderno::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1.5px dashed rgba(229, 57, 53, 0.35);
+    border-radius: 19px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Botones superiores discretos: melodía cajita musical y campanita */
+  .controles-superiores {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 15;
+  }
+
+  .btn-mini-top {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--marfil-calido);
+    border: 2px solid var(--negro-carbon);
+    color: var(--negro-carbon);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--negro-carbon);
+    transition: transform 0.14s ease, background 0.2s ease;
+  }
+
+  .btn-mini-top.activo-musica {
+    background: var(--dorado-claro);
+    border-color: var(--dorado-amuleto);
+    animation: pulsoBoton 1.6s infinite;
+  }
+
+  @keyframes pulsoBoton {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .btn-mini-top:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* Espiral superior metálico con agujeros */
+  .espiral {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin: -22px auto 12px;
+    width: 78%;
+    position: relative;
+    z-index: 6;
+  }
+
+  .anillo-grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .anillo {
+    width: 12px;
+    height: 22px;
+    background: linear-gradient(90deg, #231919 0%, #757575 38%, #f5f5f5 58%, #424242 100%);
+    border: 2px solid var(--negro-carbon);
+    border-radius: 8px;
+    box-shadow: 0 2px 3px rgba(35, 25, 25, 0.25);
+    z-index: 2;
+  }
+
+  .agujero {
+    width: 14px;
+    height: 14px;
+    background: #fdf2f4;
+    border: 2px solid var(--negro-carbon);
+    border-radius: 50%;
+    margin-top: -7px;
+    box-shadow: inset 0 2px 3px rgba(35, 25, 25, 0.35);
+  }
+
+  /* Stickers decorativos */
+  .sticker {
+    position: absolute;
+    font-size: 21px;
+    z-index: 4;
+    animation: pulsoSticker 3.2s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .s1 { top: 44px; left: 15px; }
+  .s2 { top: 46px; right: 15px; animation-delay: 0.8s; }
+  .s3 { bottom: 68px; left: 15px; animation-delay: 0.4s; }
+  .s4 { bottom: 68px; right: 15px; animation-delay: 1.2s; }
+
+  @keyframes pulsoSticker {
+    0%, 100% { transform: scale(1) rotate(-8deg); }
+    50% { transform: scale(1.15) rotate(8deg); }
+  }
+
+  /* Páginas y transición fluida */
+  .pagina {
+    display: none;
+    position: relative;
+    z-index: 5;
+  }
+
+  .pagina.activa {
+    display: block;
+    animation: entrarPagina 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .pagina.activa.retroceso {
+    animation: entrarPaginaPrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes entrarPagina {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes entrarPaginaPrev {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Etiqueta superior de carta */
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, var(--dorado-claro) 0%, #ffe082 100%);
+    border: 2px solid var(--negro-carbon);
+    color: var(--negro-carbon);
+    padding: 3.5px 15px;
+    border-radius: 20px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14.5px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    box-shadow: 0 2.5px 0 var(--negro-carbon);
+  }
+
+  /* Títulos manuscritos */
+  h1, h2 {
+    font-family: 'Caveat', cursive;
+    color: var(--rojo-ladybug);
+    text-shadow: 1.4px 1.4px 0 var(--negro-carbon);
+    margin-bottom: 11px;
+    line-height: 1.14;
+  }
+
+  h1 { font-size: 29px; }
+  h2 { font-size: 27px; }
+
+  /* Post-it con cinta washi tape */
+  .postit {
+    background: linear-gradient(180deg, #fffef2 0%, var(--dorado-claro) 100%);
+    border: 2px solid var(--dorado-amuleto);
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    color: var(--negro-carbon);
+    margin: 2px auto 13px;
+    width: 90%;
+    transform: rotate(-1deg);
+    box-shadow: 2px 4px 10px rgba(35, 25, 25, 0.08);
+    position: relative;
+  }
+
+  .postit::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1.5deg);
+    width: 52px;
+    height: 14px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(229, 57, 53, 0.55),
+      rgba(229, 57, 53, 0.55) 5px,
+      rgba(252, 228, 236, 0.85) 5px,
+      rgba(252, 228, 236, 0.85) 10px
+    );
+    border-left: 1px dashed rgba(35, 25, 25, 0.25);
+    border-right: 1px dashed rgba(35, 25, 25, 0.25);
+    border-radius: 2px;
+  }
+
+  /* Caja de texto principal de cada carta */
+  .texto {
+    background: rgba(255, 253, 249, 0.96);
+    border: 2px dashed rgba(229, 57, 53, 0.45);
+    border-radius: 18px;
+    padding: 14px 15px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 17px;
+    line-height: 1.48;
+    color: var(--negro-carbon);
+    text-align: left;
+    margin-bottom: 13px;
+    box-shadow: inset 0 0 12px rgba(252, 228, 236, 0.45);
+  }
+
+  .texto p {
+    margin-bottom: 9px;
+  }
+
+  .texto p:last-child {
+    margin-bottom: 0;
+  }
+
+  .resaltado-dorado {
+    background: linear-gradient(180deg, transparent 54%, rgba(249, 168, 37, 0.35) 54%);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  .resaltado-rosa {
+    background: linear-gradient(180deg, transparent 54%, rgba(244, 143, 177, 0.38) 54%);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  .firma {
+    text-align: right;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rojo-ladybug);
+    margin-top: 6px;
+  }
+
+  /* =========================================
+     3. VASITO DE CAFÉ KAWAII TEMÁTICO LADYBUG
+     ========================================= */
+  .vaso-escena {
+    position: relative;
+    width: 165px;
+    height: 168px;
+    margin: 6px auto 6px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .vaso-sombra {
+    position: absolute;
+    bottom: 2px;
+    width: 82px;
+    height: 12px;
+    background: rgba(35, 25, 25, 0.16);
+    border-radius: 50%;
+    animation: sombraVaso 2.6s ease-in-out infinite;
+  }
+
+  @keyframes sombraVaso {
+    0%, 100% { transform: scaleX(1); opacity: 0.2; }
+    50% { transform: scaleX(0.86); opacity: 0.12; }
+  }
+
+  .vaso {
+    position: relative;
+    width: 108px;
+    height: 150px;
+    cursor: pointer;
+    animation: bailarVaso 2.6s ease-in-out infinite;
+    transform-origin: bottom center;
+    z-index: 3;
+  }
+
+  .vaso.feliz {
+    animation: saltoFeliz 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes bailarVaso {
+    0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+    50% { transform: rotate(2.5deg) translateY(-5px); }
+  }
+
+  @keyframes saltoFeliz {
+    0% { transform: scale(1, 1) translateY(0); }
+    25% { transform: scale(1.12, 0.88) translateY(4px); }
+    55% { transform: scale(0.94, 1.1) translateY(-16px) rotate(4deg); }
+    80% { transform: scale(1.04, 0.96) translateY(0) rotate(-2deg); }
+    100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+  }
+
+  .vapor {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .vapor span {
+    width: 5px;
+    height: 18px;
+    background: linear-gradient(to top, rgba(109, 76, 65, 0.55), rgba(109, 76, 65, 0));
+    border-radius: 10px;
+    animation: humo 2.2s infinite ease-in-out;
+  }
+
+  .vapor span:nth-child(2) { animation-delay: 0.6s; height: 23px; }
+  .vapor span:nth-child(3) { animation-delay: 1.2s; }
+
+  @keyframes humo {
+    0% { transform: translateY(6px) scaleX(0.8); opacity: 0; }
+    45% { opacity: 0.85; }
+    100% { transform: translateY(-14px) scaleX(1.2); opacity: 0; }
+  }
+
+  .boquilla {
+    width: 22px;
+    height: 6px;
+    background: #ffffff;
+    border: 2.5px solid var(--negro-carbon);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    margin: 0 0 -2px 20px;
+  }
+
+  /* Mariquita animada paseando en la tapa */
+  .mariquita-tapa {
+    position: absolute;
+    top: -15px;
+    right: 12px;
+    font-size: 16px;
+    animation: pasearMariquita 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pasearMariquita {
+    0%, 100% { transform: translateX(0) rotate(-12deg); }
+    35% { transform: translateX(-16px) translateY(-1px) rotate(-24deg); }
+    70% { transform: translateX(-6px) rotate(8deg); }
+  }
+
+  .t1 {
+    width: 94px;
+    height: 11px;
+    background: #ffffff;
+    border: 2.5px solid var(--negro-carbon);
+    border-radius: 8px 8px 0 0;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .t2 {
+    width: 104px;
+    height: 11px;
+    background: #f5f5f5;
+    border: 2.5px solid var(--negro-carbon);
+    border-radius: 6px;
+    margin: -2.5px auto 0;
+    box-shadow: 0 2px 3px rgba(35, 25, 25, 0.12);
+  }
+
+  .cuerpo {
+    width: 88px;
+    height: 110px;
+    background: linear-gradient(135deg, #ffffff 0%, #fff6f7 100%);
+    border: 2.5px solid var(--negro-carbon);
+    border-top: none;
+    margin: 0 auto;
+    border-radius: 0 0 18px 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 6px 8px -5px rgba(35, 25, 25, 0.2);
+  }
+
+  .ojos {
+    display: flex;
+    justify-content: space-between;
+    width: 46px;
+    margin: 13px auto 2px;
+  }
+
+  .ojo {
+    width: 12px;
+    height: 12px;
+    background: var(--negro-carbon);
+    border-radius: 50%;
+    position: relative;
+    animation: parpadear 4.2s infinite;
+  }
+
+  .ojo::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    top: 2px;
+    left: 2.5px;
+  }
+
+  .ojo::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    bottom: 2.5px;
+    right: 2.5px;
+  }
+
+  .vaso.feliz .ojo {
+    background: transparent;
+    border-top: 3px solid var(--negro-carbon);
+    border-radius: 50% 50% 0 0;
+    height: 8px;
+    margin-top: 3px;
+    animation: none;
+  }
+
+  .vaso.feliz .ojo::after,
+  .vaso.feliz .ojo::before {
+    display: none;
+  }
+
+  @keyframes parpadear {
+    0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+    48%, 98% { transform: scaleY(0.1); }
+  }
+
+  .chapas {
+    display: flex;
+    justify-content: space-between;
+    width: 62px;
+    margin: -1px auto 0;
+  }
+
+  .chapa {
+    width: 12px;
+    height: 6px;
+    background: #f48fb1;
+    border-radius: 50%;
+    opacity: 0.85;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .vaso.feliz .chapa {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+
+  .boca {
+    width: 14px;
+    height: 7px;
+    background: var(--rojo-ladybug);
+    border: 2px solid var(--negro-carbon);
+    border-radius: 0 0 10px 10px;
+    margin: -2px auto 0;
+    transition: transform 0.2s ease;
+  }
+
+  .vaso.feliz .boca {
+    transform: scale(1.2);
+  }
+
+  /* Manga roja con motitas negras que dice "COFFEE 🐞" */
+  .manga {
+    width: 100%;
+    height: 41px;
+    background-color: var(--rojo-ladybug);
+    background-image:
+      radial-gradient(var(--negro-carbon) 3px, transparent 3px),
+      radial-gradient(var(--negro-carbon) 3px, transparent 3px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    border-top: 2.5px solid var(--negro-carbon);
+    border-bottom: 2.5px solid var(--negro-carbon);
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .manga-etiqueta {
+    background: var(--marfil-calido);
+    border: 1.8px solid var(--negro-carbon);
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--negro-carbon);
+    letter-spacing: 0.4px;
+    box-shadow: 0 1.5px 0 var(--negro-carbon);
+  }
+
+  /* Burbujita flotante sobre el vaso */
+  .burbuja-vaso {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    background: var(--marfil-calido);
+    border: 2px solid var(--negro-carbon);
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: var(--negro-carbon);
+    box-shadow: 0 2.5px 0 var(--negro-carbon);
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  .burbuja-vaso.mostrar {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .tip-vaso {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 13.5px;
+    color: var(--carbon-suave);
+    margin-bottom: 8px;
+  }
+
+  /* =========================================
+     4. BOTONES, SOBRE SECRETO Y CONTROLES
+     ========================================= */
+  .btn-extra {
+    background: linear-gradient(180deg, #ffebee 0%, #f8bbd0 100%);
+    color: var(--negro-carbon);
+    border: 2.5px solid var(--negro-carbon);
+    padding: 7.5px 19px;
+    border-radius: 20px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--negro-carbon);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-extra:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--negro-carbon);
+  }
+
+  /* Sobre secreto con solapa animada en Carta 4 */
+  .sobre-secreto-wrap {
+    margin-top: 12px;
+    display: none;
+  }
+
+  .sobre-secreto-wrap.abierto {
+    display: block;
+    animation: aparecerSobre 0.35s ease forwards;
+  }
+
+  @keyframes aparecerSobre {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sobre-animado {
+    position: relative;
+    background: var(--rosa-pastel);
+    border: 2px solid var(--negro-carbon);
+    border-radius: 14px;
+    padding: 20px 12px 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.18);
+  }
+
+  /* Solapa triangular superior animada */
+  .solapa-sobre {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: linear-gradient(180deg, var(--rojo-ladybug) 0%, #ef5350 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    animation: abrirSolapa 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    z-index: 2;
+  }
+
+  @keyframes abrirSolapa {
+    0% { transform: scaleY(1); }
+    100% { transform: scaleY(0.45); }
+  }
+
+  .nota-interior {
+    background: var(--marfil-calido);
+    border: 1.5px dashed var(--rojo-ladybug);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--rojo-profundo);
+    position: relative;
+    z-index: 3;
+    animation: deslizarNota 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes deslizarNota {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Barra inferior de navegación */
+  .controles {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 18px;
+    z-index: 8;
+  }
+
+  .btn-nav {
+    background: linear-gradient(180deg, #ef5350 0%, var(--rojo-ladybug) 100%);
+    color: var(--marfil-calido);
+    text-shadow: 1px 1px 0 var(--negro-carbon);
+    border: 2.5px solid var(--negro-carbon);
+    padding: 6.5px 14px;
+    border-radius: 18px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--negro-carbon);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .btn-nav:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--negro-carbon);
+  }
+
+  .btn-nav:disabled {
+    background: #e0d6d7;
+    color: #9e8f90;
+    text-shadow: none;
+    border-color: #9e8f90;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .indicadores {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8.5px;
+    height: 8.5px;
+    border-radius: 50%;
+    background: #e0d6d7;
+    border: 1.5px solid var(--negro-carbon);
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .dot.activo {
+    background: var(--rojo-ladybug);
+    transform: scale(1.25);
+  }
+
+  .contador-texto {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 13px;
+    color: var(--negro-carbon);
+    font-weight: bold;
+  }
+
+  /* =========================================
+     5. LLUVIA DE EMOJIS Y DESTELLO MÁGICO
+     ========================================= */
+  .gota {
+    position: fixed;
+    top: -45px;
+    pointer-events: none;
+    z-index: 99;
+    user-select: none;
+    animation: caer var(--dur) cubic-bezier(0.37, 0, 0.63, 1) forwards;
+  }
+
+  @keyframes caer {
+    0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
+    12% { opacity: 1; transform: translateY(10vh) translateX(calc(var(--sway) * 0.3)) rotate(45deg) scale(1); }
+    50% { transform: translateY(52vh) translateX(var(--sway)) rotate(180deg) scale(1.05); }
+    88% { opacity: 1; }
+    100% { transform: translateY(108vh) translateX(calc(var(--sway) * -0.8)) rotate(360deg) scale(0.85); opacity: 0; }
+  }
+
+  .destello-toque {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 18px;
+    animation: explotarDestello 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes explotarDestello {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(25deg); }
+  }
+
+  /* Ajustes responsivos para móviles compactos */
+  @media (max-width: 380px) {
+    .libreta-wrapper { margin-right: 16px; }
+    .pestanas-laterales { right: -21px; }
+    .pestana-tab { width: 27px; height: 34px; font-size: 13.5px; }
+    .cuaderno { padding: 18px 14px 72px; min-height: 540px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 24px; }
+    .texto { font-size: 15.8px; padding: 12px; }
+    .btn-nav { padding: 6px 11px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Partículas doradas ambientales -->
+<div class="ambiente-bg" id="ambienteBg"></div>
+
+<!-- PANTALLA INICIAL: SOBRE POSTAL DE PARÍS CON SELLO DE LACRE LADYBUG -->
+<div class="portada-sobre" id="portadaSobre" onclick="abrirPortada()">
+  <div class="tarjeta-sobre">
+    <div class="borde-aereo"></div>
+
+    <!-- Estampilla postal de la Torre Eiffel -->
+    <div class="matasellos">POSTE<br>PARÍS</div>
+    <div class="estampilla-paris">
+      <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Torre Eiffel estilizada -->
+        <path d="M32 6L30 22H34L32 6Z" fill="#231919"/>
+        <path d="M29 22L25 42H39L35 22H29Z" stroke="#231919" stroke-width="2.5" fill="#fff8e1"/>
+        <path d="M23 42L14 70H23L27 56C29 52 35 52 37 56L41 70H50L41 42H23Z" stroke="#231919" stroke-width="2.5" fill="#ffebee"/>
+        <line x1="21" y1="42" x2="43" y2="42" stroke="#e53935" stroke-width="3"/>
+        <line x1="26" y1="24" x2="38" y2="24" stroke="#e53935" stroke-width="2.5"/>
+        <line x1="11" y1="70" x2="53" y2="70" stroke="#231919" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="estampilla-texto">PARÍS 🐞</span>
+    </div>
+
+    <div class="liston-rojo"></div>
+
+    <span class="sobre-etiqueta">Para Fercita 🐞☕</span>
+    <div class="sobre-titulo">Un detallito hecho con mucho cariño</div>
+    <p class="sobre-sub">4 cartitas guardadas especialmente para ti ✨</p>
+
+    <!-- Sello de lacre circular rojo con los 5 puntitos negros de Ladybug -->
+    <div class="sello-lacre" role="button" aria-label="Abrir sobre de Ladybug">
+      <div class="motitas-sello">
+        <span class="motita-s ms-centro"></span>
+        <span class="motita-s ms-tl"></span>
+        <span class="motita-s ms-tr"></span>
+        <span class="motita-s ms-bl"></span>
+        <span class="motita-s ms-br"></span>
+      </div>
+    </div>
+
+    <div class="sobre-hint">Toca el sello de Ladybug para abrir 🐞</div>
+  </div>
+</div>
+
+<!-- CUADERNO ARTESANAL -->
+<div class="libreta-wrapper">
+  <!-- Pestañas laterales numeradas (1, 2, 3, 4) -->
+  <div class="pestanas-laterales">
+    <div class="pestana-tab activa" id="tab1" onclick="irAPagina(1, event)">1</div>
+    <div class="pestana-tab" id="tab2" onclick="irAPagina(2, event)">2</div>
+    <div class="pestana-tab" id="tab3" onclick="irAPagina(3, event)">3</div>
+    <div class="pestana-tab" id="tab4" onclick="irAPagina(4, event)">4</div>
+  </div>
+
+  <div class="cuaderno" id="cuaderno">
+    <!-- Botones discretos superiores: cajita musical y sonido de toque -->
+    <div class="controles-superiores">
+      <button class="btn-mini-top" id="btnMusica" onclick="toggleMusica(event)" title="Melodía cajita musical">🎵</button>
+      <button class="btn-mini-top" id="btnAudio" onclick="toggleAudio(event)" title="Sonido de toque">🔔</button>
+    </div>
+
+    <!-- Espiral superior metálico -->
+    <div class="espiral">
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+      <div class="anillo-grupo"><div class="anillo"></div><div class="agujero"></div></div>
+    </div>
+
+    <!-- Stickers animados -->
+    <span class="sticker s1">🐞</span>
+    <span class="sticker s2">✨</span>
+    <span class="sticker s3">🌷</span>
+    <span class="sticker s4">🤎</span>
+
+    <!-- CARTA 1 -->
+    <div class="pagina activa" id="pag1">
+      <span class="etiqueta">Carta 1 de 4 • Para Fercita 🐞</span>
+      <h1>Mi café favorito es el de tus ojitos hermosos ☕🤎</h1>
+      <div class="postit">📌 Nota: Toca cualquier parte de la hojita para que caiga cariño ✨</div>
+
+      <div class="vaso-escena">
+        <div class="vaso-sombra"></div>
+        <div class="burbuja-vaso" id="burbujaVaso">¡Eres mi Amuleto Encantado! 🐞</div>
+        <div class="vaso" id="vasoKawaii" onclick="mimarVaso(event)" title="¡Tócame!">
+          <div class="vapor"><span></span><span></span><span></span></div>
+          <div class="boquilla"></div>
+          <div class="t1">
+            <span class="mariquita-tapa">🐞</span>
+          </div>
+          <div class="t2"></div>
+          <div class="cuerpo">
+            <div class="ojos">
+              <div class="ojo"></div>
+              <div class="ojo"></div>
+            </div>
+            <div class="chapas">
+              <div class="chapa"></div>
+              <div class="chapa"></div>
+            </div>
+            <div class="boca"></div>
+            <div class="manga">
+              <span class="manga-etiqueta">COFFEE 🐞</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-vaso">✨ Toca el vasito de café para darle cariño ✨</div>
+
+      <button class="btn-extra" onclick="activarLluvia(event)">Lluvia de cariño ✨</button>
+    </div>
+
+    <!-- CARTA 2 -->
+    <div class="pagina" id="pag2">
+      <span class="etiqueta">Carta 2 de 4 • Perdón 🌷</span>
+      <h2>Perdón por mis errores 🤍</h2>
+      <div class="postit">📌 Lo más importante para mí es tu tranquilidad</div>
+      <div class="texto">
+        <p>Fercita,</p>
+        <p>Quería pedirte <span class="resaltado-rosa">perdón de todo corazón</span> por el malentendido de hoy y por las veces en que mis impulsos o descuidos te han hecho sentir mal o dudar.</p>
+        <p>Nunca ha sido mi intención lastimarte ni faltarte al respeto. <span class="resaltado-dorado">Asumo mi error sin excusas.</span></p>
+      </div>
+      <button class="btn-extra" onclick="activarLluvia(event)">Te quiero mucho 🐞</button>
+    </div>
+
+    <!-- CARTA 3 -->
+    <div class="pagina" id="pag3">
+      <span class="etiqueta">Carta 3 de 4 • Gracias ✨</span>
+      <h2>Gracias por llegar a mi vida 🤎</h2>
+      <div class="postit">📌 Eres la persona más bonita que conozco</div>
+      <div class="texto">
+        <p>Quiero darte las gracias por haber llegado a mi vida y por <span class="resaltado-dorado">cada momento bonito que me has regalado.</span></p>
+        <p>Gracias por tus pláticas, por tu cariño, por hacerme reír y por enseñarme <span class="resaltado-rosa">lo bonito que se siente querer de verdad.</span></p>
+      </div>
+      <button class="btn-extra" onclick="activarLluvia(event)">Eres muy especial ☕</button>
+    </div>
+
+    <!-- CARTA 4 -->
+    <div class="pagina" id="pag4">
+      <span class="etiqueta">Carta 4 de 4 • Mi promesa 🌱</span>
+      <h2>Prometo ser mejor cada día 💫</h2>
+      <div class="texto">
+        <p>No quiero quedarme solo en palabras; <span class="resaltado-dorado">te prometo cambiar</span>, controlar mis impulsos, poner límites claros con los demás y respetar siempre tu tiempo y tu espacio.</p>
+        <p class="firma">— Con cariño Luis 🐞</p>
+      </div>
+      <button class="btn-extra" onclick="abrirSecreto(event)">Abrir notita secreta 💌</button>
+
+      <!-- Sobre con solapa animada -->
+      <div class="sobre-secreto-wrap" id="notaSecreta">
+        <div class="sobre-animado">
+          <div class="solapa-sobre"></div>
+          <div class="nota-interior">Que Dios te bendiga siempre niña mi linda, cuídate mucho 🌷✨</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTROLES INFERIORES -->
+    <div class="controles">
+      <button class="btn-nav" id="btnPrev" onclick="cambiar(-1, event)" disabled>⬅ Anterior</button>
+
+      <div class="indicadores">
+        <div class="dots" id="dotsContainer">
+          <span class="dot activo" onclick="irAPagina(1, event)"></span>
+          <span class="dot" onclick="irAPagina(2, event)"></span>
+          <span class="dot" onclick="irAPagina(3, event)"></span>
+          <span class="dot" onclick="irAPagina(4, event)"></span>
+        </div>
+        <span class="contador-texto" id="contador">1 / 4</span>
+      </div>
+
+      <button class="btn-nav" id="btnNext" onclick="cambiar(1, event)">Siguiente ➡</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let actual = 1;
+  const totalPaginas = 4;
+  let sonidoActivo = true;
+  let musicaActiva = false;
+  let intervaloMusica = null;
+  let audioCtx = null;
+
+  // Destellos dorados ambientales
+  function iniciarAmbiente() {
+    const cont = document.getElementById('ambienteBg');
+    for (let i = 0; i < 15; i++) {
+      const m = document.createElement('div');
+      m.className = 'particula-dorada';
+      const size = 22 + Math.random() * 38;
+      m.style.width = size + 'px';
+      m.style.height = size + 'px';
+      m.style.left = Math.random() * 100 + 'vw';
+      m.style.top = Math.random() * 100 + 'vh';
+      m.style.setProperty('--t', (3.8 + Math.random() * 4.5) + 's');
+      m.style.setProperty('--mx', (Math.random() * 40 - 20) + 'px');
+      m.style.setProperty('--my', (Math.random() * 40 - 20) + 'px');
+      cont.appendChild(m);
+    }
+  }
+
+  // Abrir portada con sello de Ladybug
+  function abrirPortada() {
+    const portada = document.getElementById('portadaSobre');
+    if (portada.classList.contains('abierto')) return;
+    portada.classList.add('abierto');
+    reproducirSonido('secreto');
+    lluvia(22);
+  }
+
+  function asegurarAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  // Sonidos suaves con Web Audio API
+  function reproducirSonido(tipo) {
+    if (!sonidoActivo) return;
+    try {
+      asegurarAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const ahora = audioCtx.currentTime;
+
+      if (tipo === 'pagina') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ahora);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ahora + 0.12);
+        gain.gain.setValueAtTime(0.07, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.22);
+        osc.start(ahora);
+        osc.stop(ahora + 0.22);
+      } else if (tipo === 'vaso') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(493.88, ahora);
+        osc.frequency.exponentialRampToValueAtTime(880, ahora + 0.15);
+        gain.gain.setValueAtTime(0.09, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.18);
+        osc.start(ahora);
+        osc.stop(ahora + 0.18);
+      } else if (tipo === 'secreto') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ahora);
+        osc.frequency.setValueAtTime(739.99, ahora + 0.08);
+        osc.frequency.setValueAtTime(880, ahora + 0.16);
+        gain.gain.setValueAtTime(0.08, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.42);
+        osc.start(ahora);
+        osc.stop(ahora + 0.42);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(784, ahora);
+        gain.gain.setValueAtTime(0.04, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.1);
+        osc.start(ahora);
+        osc.stop(ahora + 0.1);
+      }
+    } catch (e) {}
+  }
+
+  // Melodía suave de cajita musical
+  function toggleMusica(e) {
+    if (e) e.stopPropagation();
+    const btn = document.getElementById('btnMusica');
+    musicaActiva = !musicaActiva;
+
+    if (musicaActiva) {
+      asegurarAudio();
+      btn.classList.add('activo-musica');
+      const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+      let paso = 0;
+      const tocarNota = () => {
+        if (!musicaActiva) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notas[paso % notas.length], audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.55);
+          paso++;
+        } catch (err) {}
+      };
+      tocarNota();
+      intervaloMusica = setInterval(tocarNota, 620);
+    } else {
+      btn.classList.remove('activo-musica');
+      clearInterval(intervaloMusica);
+    }
+  }
+
+  function toggleAudio(e) {
+    if (e) e.stopPropagation();
+    sonidoActivo = !sonidoActivo;
+    const btn = document.getElementById('btnAudio');
+    btn.textContent = sonidoActivo ? '🔔' : '🔕';
+    if (sonidoActivo) reproducirSonido('toque');
+  }
+
+  // Navegación entre páginas
+  function irAPagina(destino, e) {
+    if (e) e.stopPropagation();
+    if (destino === actual || destino < 1 || destino > totalPaginas) return;
+
+    const direccion = destino > actual ? 1 : -1;
+    const pagAnterior = document.getElementById('pag' + actual);
+    pagAnterior.classList.remove('activa', 'retroceso');
+
+    actual = destino;
+    const pagNueva = document.getElementById('pag' + actual);
+    if (direccion < 0) {
+      pagNueva.classList.add('retroceso');
+    }
+    pagNueva.classList.add('activa');
+
+    document.getElementById('contador').textContent = actual + ' / ' + totalPaginas;
+    document.getElementById('btnPrev').disabled = (actual === 1);
+    document.getElementById('btnNext').disabled = (actual === totalPaginas);
+
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+      dot.classList.toggle('activo', idx + 1 === actual);
+    });
+
+    document.querySelectorAll('.pestana-tab').forEach((tab, idx) => {
+      tab.classList.toggle('activa', idx + 1 === actual);
+    });
+
+    reproducirSonido('pagina');
+    lluvia(14);
+  }
+
+  function cambiar(delta, e) {
+    irAPagina(actual + delta, e);
+  }
+
+  // Interacción con el vasito de café kawaii
+  const frasesVaso = [
+    '¡Eres mi Amuleto Encantado! 🐞',
+    'Tienes unos ojos muy bonitos ☕',
+    '¡tu eres muy linda, Fercita! ✨'
+  ];
+  let indiceFrase = 0;
+  let timerBurbuja = null;
+
+  function mimarVaso(e) {
+    if (e) e.stopPropagation();
+    const vaso = document.getElementById('vasoKawaii');
+    const burbuja = document.getElementById('burbujaVaso');
+
+    vaso.classList.remove('feliz');
+    void vaso.offsetWidth;
+    vaso.classList.add('feliz');
+
+    burbuja.textContent = frasesVaso[indiceFrase];
+    indiceFrase = (indiceFrase + 1) % frasesVaso.length;
+    burbuja.classList.add('mostrar');
+
+    clearTimeout(timerBurbuja);
+    timerBurbuja = setTimeout(() => {
+      burbuja.classList.remove('mostrar');
+      vaso.classList.remove('feliz');
+    }, 1500);
+
+    reproducirSonido('vaso');
+    if (e && e.clientX) {
+      crearDestellos(e.clientX, e.clientY, ['🐞', '☕', '✨', '❤️']);
+    }
+    lluvia(16);
+  }
+
+  // Abrir/cerrar sobre secreto en Carta 4
+  function abrirSecreto(e) {
+    if (e) e.stopPropagation();
+    const s = document.getElementById('notaSecreta');
+    if (s.classList.contains('abierto')) {
+      s.classList.remove('abierto');
+    } else {
+      s.classList.add('abierto');
+      reproducirSonido('secreto');
+      lluvia(22);
+    }
+  }
+
+  function activarLluvia(e) {
+    if (e) {
+      e.stopPropagation();
+      crearDestellos(e.clientX, e.clientY);
+    }
+    reproducirSonido('toque');
+    lluvia(20);
+  }
+
+  // Lluvia suave de emojis (🐞, ☕, ✨, 🤎, 🌷, ❤️)
+  function lluvia(cantidad = 16) {
+    const arr = ['🐞', '☕', '✨', '🤎', '🌷', '❤️'];
+    for (let i = 0; i < cantidad; i++) {
+      setTimeout(() => {
+        const e = document.createElement('div');
+        e.className = 'gota';
+        e.textContent = arr[Math.floor(Math.random() * arr.length)];
+        e.style.left = (4 + Math.random() * 90) + 'vw';
+        e.style.fontSize = (16 + Math.random() * 15) + 'px';
+        const duracion = 2.7 + Math.random() * 1.5;
+        e.style.setProperty('--dur', duracion + 's');
+        e.style.setProperty('--sway', (Math.random() * 68 - 34) + 'px');
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), duracion * 1000);
+      }, i * 75);
+    }
+  }
+
+  // Destello mágico en el punto tocado
+  function crearDestellos(x, y, emojis = ['✨', '🐞', '❤️', '☕']) {
+    for (let i = 0; i < 5; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'destello-toque';
+      sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      const angulo = (Math.PI * 2 * i) / 5 + (Math.random() * 0.5);
+      const dist = 28 + Math.random() * 26;
+      sp.style.setProperty('--dx', Math.cos(angulo) * dist + 'px');
+      sp.style.setProperty('--dy', Math.sin(angulo) * dist + 'px');
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 750);
+    }
+  }
+
+  // Toque en cualquier parte de la hoja
+  document.getElementById('cuaderno').addEventListener('click', function(e) {
+    if (e.target.closest('button') || e.target.closest('.vaso') || e.target.closest('.dot') || e.target.closest('.pestana-tab')) return;
+    crearDestellos(e.clientX, e.clientY);
+    reproducirSonido('toque');
+    lluvia(14);
+  });
+
+  // Deslizamiento táctil (swipe) izquierda/derecha en móvil
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const cuadernoEl = document.getElementById('cuaderno');
+
+  cuadernoEl.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  cuadernoEl.addEventListener('touchend', function(e) {
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+    const diffX = touchStartX - touchEndX;
+    const diffY = touchStartY - touchEndY;
+
+    if (Math.abs(diffX) > 48 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+      if (diffX > 0 && actual < totalPaginas) {
+        cambiar(1);
+      } else if (diffX < 0 && actual > 1) {
+        cambiar(-1);
+      }
+    }
+  }, { passive: true });
+
+  window.addEventListener('load', iniciarAmbiente);
+</script>
+</body>
+</html>
